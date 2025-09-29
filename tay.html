@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Formación Básica de Mouse y Teclado para Adultos Mayores</title>
+<style>
+  :root{
+    --bg: #f6f2ea;
+    --card:#ffffffcc;
+    --text:#222;
+    --accent:#6b8f71;
+    --danger:#c94a4a;
+    --success:#2f8f4a;
+    --container-width:75vw; 
+    --base-font-size:18px; 
+  }
+  html,body{height:100%;margin:0;font-family:system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);font-size:var(--base-font-size)}
+  .wrap{width:var(--container-width);margin:20px auto;padding:18px;background:linear-gradient(180deg,#ffffffee, #ffffffcc);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px; flex-wrap: wrap;}
+  h1{font-size:1.6rem;margin:0}
+  .controls{display:flex;gap:12px;align-items:center; flex-wrap: wrap;} 
+  .settings{display:flex;gap:4px;align-items:center;} 
+  button, .btn{background:#fff;border:2px solid #ddd;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:1rem; transition: background 0.2s}
+  button:hover:not(:disabled){background: #f0f0f0;} 
+  button:focus{outline:3px solid #cfeadf}
+  .primary{background:var(--accent);color:white;border:none}
+  .primary:hover:not(:disabled){background: #5a7d61;}
+  .big{padding:14px 18px;font-size:1.1rem; display: flex; align-items: center; gap: 8px;} 
+  .slide{min-height:260px;padding:18px;border-radius:10px;margin-top:18px;background:transparent}
+  .exercise-card{background:var(--card);padding:18px;border-radius:10px;border:1px solid #e6e0d6}
+  .hint{margin-top:10px; display: none;} 
+  /* Estilo de la barra de mensajes */
+  .message{padding:10px;border-radius:8px;margin-top:12px;font-weight:600; transition: opacity 0.3s;}
+  .message.ok{background:rgba(47,143,74,0.12);color:var(--success);border:1px solid rgba(47,143,74,0.2)}
+  .message.err{background:rgba(201,74,74,0.08);color:var(--danger);border:1px solid rgba(201,74,74,0.12)}
+  .message.hidden-msg{display:none;} 
+  
+  .hidden{display:none}
+  .footer{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
+  .progress{font-weight:600}
+  .muted{opacity:0.6}
+  .large-btn{font-size:1.2rem;padding:12px 18px;border-radius:10px; display: flex; align-items: center; gap: 8px;} 
+  .phrase-to-type{font-weight:bold;color:var(--accent);}
+
+  /* Nuevo estilo para el input de texto (más grande) */
+  .exercise-input {
+      padding: 15px 18px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      box-sizing: border-box; 
+      width: 100%;
+  }
+
+  /* Estilo para botones de icono grande e intuitivo */
+  .accessibility-btn {
+      width: 50px; 
+      height: 50px; 
+      padding: 0;
+      line-height: 50px;
+      text-align: center;
+      font-size: 1.5rem; 
+      font-weight: bold;
+      border-radius: 50%; 
+  }
+
+  /* Estilo para el botón Narrador */
+  #toggleNarrator {
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+  }
+  
+  /* Estilo específico para los botones de ejercicio */
+  .exercise-button {
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+  }
+  
+  @media (max-width:700px){:root{--container-width:92vw}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div>
+      <h1>Formación Básica: Mouse y Teclado</h1>
+      <div style="font-size:0.95rem;color:#444">Diseñado para adultos mayores — Interacción Humano Computador — Krishna Gutiérrez; Angel Laguna; Matías Muñoz  </div>
+    </div>
+    
+    <div class="controls">
+      <div class="settings">
+        <span class="muted" title="Tamaño del texto">Texto:</span>
+        <button id="decreaseFont" class="btn accessibility-btn" title="Hacer las letras más pequeñas">A-</button>
+        <button id="increaseFont" class="btn accessibility-btn" title="Hacer las letras más grandes">A+</button>
+      </div>
+      <div class="settings">
+        <span class="muted" title="Zoom de pantalla">Zoom:</span>
+        <button id="zoomOut" class="btn accessibility-btn" title="Alejar la pantalla">-</button>
+        <button id="zoomIn" class="btn accessibility-btn" title="Acercar la pantalla">+</button>
+      </div>
+      <div class="settings">
+        <button id="toggleNarrator" class="btn" title="Activar/Desactivar Narrador de Voz">Narrador OFF</button>
+      </div>
+    </div>
+    
+  </header>
+
+  <main>
+    <section style="margin-top:12px">
+      <div id="startOptions" style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button id="startKeyboard" class="primary big" data-speech="Ejercitar teclado">Ejercitar teclado</button>
+        <button id="startMouse" class="primary big" data-speech="Ejercitar mouse">Ejercitar mouse</button>
+        <button id="startCombo" class="primary big" data-speech="Ejercitar ambos">Ejercitar ambos</button>
+      </div>
+
+      <div class="slide" id="slideArea" aria-live="polite">
+        <div class="exercise-card" id="exerciseCard">
+          <div id="exerciseContent">
+            <p>Bienvenido. Elija una opción para comenzar. Use los botones grandes.</p>
+          </div>
+          <div class="hint" id="exerciseHint"></div>
+          <div id="exerciseMessage" class="message hidden-msg"></div> 
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <button id="backHome" class="large-btn hidden" data-speech="Volver al inicio">Volver al inicio</button>
+          <button id="restart" class="large-btn hidden" data-speech="Reiniciar">Reiniciar</button>
+        </div>
+        <div class="progress" id="progressLabel"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  // Estados y configuraciones
+  const FONT_SIZES = ['16px', '18px', '20px', '22px'];
+  const CONTAINER_WIDTHS = ['65vw', '75vw', '85vw'];
+  const state={group:null,index:0,completed:[],slidesKeyboard:[],slidesMouse:[],combo:false, 
+    fontSizeLevel: 1, 
+    zoomLevel: 1,     
+    narratorOn: false
+  };
+
+  // --- Narrador Setup ---
+  const speechSynthesis = window.speechSynthesis;
+  const narrator = new SpeechSynthesisUtterance();
+  narrator.lang = 'es-ES'; 
+
+  function speakText(text) {
+      if (!state.narratorOn) return;
+      
+      if (speechSynthesis.speaking) {
+          speechSynthesis.cancel();
+      }
+      // Limpiar etiquetas HTML para una mejor lectura y reemplazar comillas para el narrador
+      let cleanText = text.replace(/<[^>]*>?/gm, ''); 
+      cleanText = cleanText.replace(/"/g, ' comillas '); 
+      
+      narrator.text = cleanText;
+      speechSynthesis.speak(narrator);
+  }
+  
+  function cancelSpeech() {
+      if (speechSynthesis.speaking) {
+          speechSynthesis.cancel();
+      }
+  }
+
+
+  // Función auxiliar para envolver las frases en paréntesis y una etiqueta span
+  function wrapPhrase(phrase) {
+    return `(<span class="phrase-to-type">${phrase}</span>)`;
+  }
+
+  // --- Keyboard exercises ---
+  state.slidesKeyboard=[
+    {id:'k1',title:'Escribir palabra',task:`Escriba la palabra: ${wrapPhrase('casa')}.`,check:(input)=>input.trim().toLowerCase()==='casa'},
+    {id:'k2',title:'Corregir error',task:`Escriba: ${wrapPhrase('perrot')}. Luego use la tecla Borrar (Backspace) para dejar la palabra: ${wrapPhrase('perro')}.`,checkSequence:true,expected:'perro'},
+    {id:'k3',title:'Mayúsculas',task:`Escriba la palabra con mayúscula inicial: ${wrapPhrase('Lago')}. Use la tecla Bloq Mayus.`,check:(input)=>input==='Lago'},
+    {id:'k4',title:'Números',task:`Teclee la serie: ${wrapPhrase('123')}.`,check:(input)=>input.replace(/\s+/g,'')==='123'},
+    {id:'k5',title:'Frase corta',task:`Escriba la frase: ${wrapPhrase('lo logras')}.`,check:(input)=>input.trim().toLowerCase()==='lo logras'}
+  ];
+
+  // --- Mouse exercises ---
+  state.slidesMouse=[
+    {id:'m1',title:'Click simple',task:'Haga click en el botón marcado: "Objetivo".',options:[{text:'Objetivo',correct:true},{text:'No es objetivo',correct:false}]},
+    {id:'m2',title:'Doble click',task:'Haga doble click en el recuadro: "Abrir".',doubleClick:true},
+    {id:'m3',title:'Arrastrar y soltar',task:'Arrastre el cuadro naranja hacia el recuadro verde. Mantenga el botón izquierdo presionado.',draggable:true},
+    {id:'m4',title:'Secuencia de clicks',task:'Haga click primero en "Empezar" y luego en "Detener".',sequence:true},
+    {id:'m5',title:'Desplazamiento (Scroll)',task:'Desplace la barra lateral de este recuadro hacia abajo hasta ver el mensaje de confirmación.',scroll:true},
+    // NUEVO EJERCICIO DE COPIAR/PEGAR CON CLICK DERECHO
+    {id:'m6',title:'Copiar y Pegar',task:'Use el click derecho para COPIAR la palabra de la caja azul y PEGARLA en la caja amarilla.',rightClick:true, copyText: 'INVIERNO'}
+  ];
+
+  // --- DOM refs ---
+  const htmlRoot = document.documentElement;
+  const startOptions=document.getElementById('startOptions');
+  const exerciseContent=document.getElementById('exerciseContent');
+  const exerciseMessage=document.getElementById('exerciseMessage');
+  const progressLabel=document.getElementById('progressLabel');
+  const backHome=document.getElementById('backHome');
+  const restart=document.getElementById('restart');
+  
+  // Controles de accesibilidad
+  const increaseFontBtn = document.getElementById('increaseFont');
+  const decreaseFontBtn = document.getElementById('decreaseFont');
+  const zoomInBtn = document.getElementById('zoomIn');
+  const zoomOutBtn = document.getElementById('zoomOut');
+  const toggleNarratorBtn = document.getElementById('toggleNarrator');
+
+  // --- Funciones de Control de Accesibilidad ---
+  function updateFontSize() {
+      htmlRoot.style.setProperty('--base-font-size', FONT_SIZES[state.fontSizeLevel]);
+  }
+  function updateZoom() {
+      htmlRoot.style.setProperty('--container-width', CONTAINER_WIDTHS[state.zoomLevel]);
+  }
+  
+  increaseFontBtn.addEventListener('click', () => {
+      if (state.fontSizeLevel < FONT_SIZES.length - 1) {
+          state.fontSizeLevel++;
+          updateFontSize();
+      }
+  });
+  decreaseFontBtn.addEventListener('click', () => {
+      if (state.fontSizeLevel > 0) {
+          state.fontSizeLevel--;
+          updateFontSize();
+      }
+  });
+  
+  zoomInBtn.addEventListener('click', () => {
+      if (state.zoomLevel < CONTAINER_WIDTHS.length - 1) {
+          state.zoomLevel++;
+          updateZoom();
+      }
+  });
+  zoomOutBtn.addEventListener('click', () => {
+      if (state.zoomLevel > 0) {
+          state.zoomLevel--;
+          updateZoom();
+      }
+  });
+  
+  toggleNarratorBtn.addEventListener('click', () => {
+      state.narratorOn = !state.narratorOn;
+      if (state.narratorOn) {
+          toggleNarratorBtn.textContent = 'Narrador ON';
+          toggleNarratorBtn.classList.add('primary');
+          showMessage('Narrador activado. Leeré la tarea actual.', 'ok');
+          const currentSlides = getSlides();
+          if (currentSlides.length > 0 && currentSlides[state.index]) {
+              speakText(`${currentSlides[state.index].title}. ${currentSlides[state.index].task}`);
+          }
+      } else {
+          toggleNarratorBtn.textContent = 'Narrador OFF';
+          toggleNarratorBtn.classList.remove('primary');
+          cancelSpeech();
+          showMessage('Narrador desactivado.', 'err');
+      }
+  });
+  
+  // Narrador de botones - Lectura y cancelación
+  document.addEventListener('mouseover', (e) => {
+      if (state.narratorOn && e.target.tagName === 'BUTTON') {
+          if (e.target.id === 'submitKeyboardExercise') return; 
+          
+          const speechText = e.target.getAttribute('data-speech') || e.target.textContent;
+          speakText(speechText);
+      }
+  });
+  document.addEventListener('mouseout', (e) => {
+       if (state.narratorOn && e.target.tagName === 'BUTTON') {
+           if (e.target.id === 'submitKeyboardExercise') return;
+           cancelSpeech();
+       }
+  });
+
+
+  // --- Start ---
+  document.getElementById('startKeyboard').addEventListener('click',()=>startGroup('keyboard'));
+  document.getElementById('startMouse').addEventListener('click',()=>startGroup('mouse'));
+  document.getElementById('startCombo').addEventListener('click',()=>startGroup('combo'));
+  backHome.addEventListener('click',goHome);
+  restart.addEventListener('click',restartGroup);
+
+  function startGroup(g){
+    state.group=g;
+    state.index=0;
+    state.completed=[];
+    if(g==='combo'){ state.combo=true; combineExercises(); } else state.combo=false;
+    startOptions.style.display='none';
+    renderCurrent();
+    updateProgress();
+  }
+
+  function combineExercises(){
+    const k=state.slidesKeyboard.slice();
+    const m=state.slidesMouse.slice();
+    const comboArr=[];
+    
+    for(let i=0;i<Math.min(2,k.length,m.length);i++){
+        comboArr.push(k.splice(Math.floor(Math.random()*k.length),1)[0]);
+        comboArr.push(m.splice(Math.floor(Math.random()*m.length),1)[0]);
+    }
+    
+    for (let i = comboArr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [comboArr[i], comboArr[j]] = [comboArr[j], comboArr[i]];
+    }
+    
+    state.slidesCombo=comboArr;
+  }
+
+  function getSlides(){ if(state.combo) return state.slidesCombo; if(state.group==='keyboard') return state.slidesKeyboard; if(state.group==='mouse') return state.slidesMouse; return []; }
+
+  function renderCurrent(){
+    const slides=getSlides();
+    if(!slides || slides.length===0){ 
+      exerciseContent.innerHTML='<p>No hay ejercicios.</p>'; 
+      return; 
+    }
+    if(state.index>=slides.length) state.index=slides.length-1;
+    const s=slides[state.index];
+    exerciseContent.innerHTML='';
+    exerciseMessage.innerHTML='';
+    exerciseMessage.className='message hidden-msg'; 
+
+    const title=document.createElement('h2'); title.textContent=`${state.index+1}. ${s.title}`; exerciseContent.appendChild(title);
+    const p=document.createElement('p'); p.innerHTML=s.task; exerciseContent.appendChild(p);
+    
+    speakText(`${s.title}. ${s.task}`);
+
+    if(s.check || s.checkSequence) renderKeyboardExercise(s);
+    // Actualización aquí: incluye s.rightClick para renderMouseExercise
+    else if(s.options || s.draggable || s.sequence || s.doubleClick || s.scroll || s.rightClick) renderMouseExercise(s);
+
+  }
+  
+  function showMessage(msg, type='ok'){ 
+    exerciseMessage.innerHTML=msg;
+    exerciseMessage.className=`message ${type}`; 
+    speakText(msg); 
+  }
+
+
+  function renderKeyboardExercise(s){
+    const area=document.createElement('div'); area.style.marginTop='12px';
+    const input=document.createElement('input'); input.type='text'; 
+    input.className='exercise-input'; 
+    area.appendChild(input);
+    const submit=document.createElement('button'); 
+    submit.textContent='Comprobar'; 
+    submit.className='btn primary exercise-button'; 
+    submit.style.marginTop='10px'; 
+    submit.id = 'submitKeyboardExercise'; 
+    submit.setAttribute('data-speech', 'Comprobar la respuesta, o Presione Enter'); 
+    area.appendChild(submit);
+    exerciseContent.appendChild(area);
+
+    let madeMistake=false;
+    
+    if (state.narratorOn) {
+        submit.addEventListener('mouseover', cancelSpeech); 
+    }
+    
+    if(s.checkSequence){
+      input.addEventListener('input',()=>{ 
+        if(input.value.slice(0, input.value.length) !== s.expected.slice(0, s.expected.length)) {
+          madeMistake = true;
+        } else if (input.value.length === s.expected.length && input.value === s.expected) {
+            madeMistake = false; 
+        }
+      });
+      
+      input.addEventListener('keydown',e=>{
+        if(e.key==='Backspace' && !madeMistake && input.value.length > 0){ 
+          e.preventDefault(); 
+          showMessage('¡Primero debe equivocarse para usar Borrar! ⚠️','err'); 
+        }
+      });
+    }
+
+    submit.addEventListener('click',()=>{
+      const val=input.value||'';
+      let ok=false;
+      if(s.checkSequence) {
+        ok = val.trim() === s.expected;
+      }
+      else ok=s.check(val);
+      
+      if(ok){ markCompleted(); showMessage('¡Muy bien! ✅'); autoAdvance(); }
+      else showMessage('No es correcto. Intente de nuevo. ❌','err');
+    });
+    
+    input.focus(); 
+  }
+
+  function renderMouseExercise(s){
+    const area=document.createElement('div'); area.style.marginTop='12px';
+
+    if(s.options){
+      const opts=document.createElement('div'); opts.style.display='flex'; opts.style.gap='10px'; opts.style.flexWrap='wrap';
+      s.options.forEach(o=>{
+        const b=document.createElement('button'); b.textContent=o.text; b.className='btn exercise-button'; b.style.minWidth='140px';
+        b.setAttribute('data-speech', o.text); 
+        b.addEventListener('click',()=>handleMouseClick(o.correct)); 
+        opts.appendChild(b);
+      });
+      area.appendChild(opts);
+
+    } else if (s.doubleClick) {
+        const dblClickTarget = document.createElement('div');
+        dblClickTarget.textContent = 'Doble Click Aquí';
+        dblClickTarget.style.width = '200px'; dblClickTarget.style.height = '120px';
+        dblClickTarget.style.display = 'flex'; dblClickTarget.style.alignItems = 'center';
+        dblClickTarget.style.justifyContent = 'center'; dblClickTarget.style.background = '#eaf3e9';
+        dblClickTarget.style.border = '3px solid #6b8f71'; dblClickTarget.style.borderRadius = '8px';
+        dblClickTarget.style.cursor = 'pointer';
+        
+        dblClickTarget.addEventListener('dblclick', () => {
+            markCompleted(); 
+            showMessage('¡Correcto, doble click realizado! ✅'); 
+            autoAdvance();
+        });
+        dblClickTarget.addEventListener('click', () => {
+             showMessage('¡Es necesario hacer doble click! ❌','err');
+        });
+
+        area.appendChild(dblClickTarget);
+
+    } else if(s.draggable){
+      const container=document.createElement('div'); container.style.display='flex'; container.style.alignItems='center';
+      
+      const box=document.createElement('div'); box.textContent='Arrastra aquí'; 
+      box.style.width='120px'; box.style.height='60px'; box.style.lineHeight='60px'; box.style.textAlign='center'; box.style.borderRadius='8px'; box.style.background='#ffc785'; box.style.cursor='move'; box.setAttribute('draggable','true');
+      
+      const target=document.createElement('div'); target.textContent='Zona destino'; 
+      target.style.width='200px'; target.style.height='120px'; target.style.display='flex'; target.style.alignItems='center'; target.style.justifyContent='center'; target.style.marginLeft='18px'; target.style.background='#eaf3e9'; target.style.border='3px dashed var(--success)'; target.style.borderRadius='8px';
+      
+      container.appendChild(box); container.appendChild(target);
+      area.appendChild(container);
+
+      box.addEventListener('mousedown', (ev) => {
+        box.isDragging = false; 
+      });
+      box.addEventListener('dragstart',ev=>{ 
+        ev.dataTransfer.setData('text/plain','drag'); 
+        target.style.background='#d0e9cc';
+        box.isDragging = true; 
+      });
+      box.addEventListener('mouseup', (ev) => {
+        if(!box.isDragging) {
+            showMessage('¡Debe arrastrar el elemento, no solo hacer click! ❌','err');
+        }
+      });
+
+      target.addEventListener('dragover',ev=>{ ev.preventDefault(); });
+      target.addEventListener('dragleave',()=>target.style.background='#eaf3e9');
+      target.addEventListener('drop',ev=>{ 
+        ev.preventDefault(); 
+        if(box.isDragging){
+            target.style.background='#c0e0b8';
+            markCompleted(); 
+            showMessage('¡Correcto! ✅'); 
+            autoAdvance(); 
+        }
+      });
+    } else if(s.sequence){
+      const start=document.createElement('button'); start.textContent='Empezar'; start.className='btn primary exercise-button'; 
+      const stop=document.createElement('button'); stop.textContent='Detener'; stop.className='btn exercise-button'; stop.style.marginLeft='10px'; stop.disabled=true; 
+      
+      start.setAttribute('data-speech', 'Empezar');
+      stop.setAttribute('data-speech', 'Detener');
+      
+      area.appendChild(start); area.appendChild(stop);
+      
+      start.addEventListener('click',()=>{ 
+        start.disabled=true; 
+        stop.disabled=false; 
+        showMessage('Ahora haga click en "Detener".');
+      });
+      stop.addEventListener('click', ()=>{
+        stop.disabled=true; 
+        start.disabled=false;
+        markCompleted(); 
+        showMessage('¡Correcto! ✅'); 
+        autoAdvance();
+      });
+    } else if(s.scroll){
+        const scrollContainer = document.createElement('div');
+        scrollContainer.style.height = '150px'; 
+        scrollContainer.style.overflowY = 'scroll'; 
+        scrollContainer.style.border = '2px solid var(--accent)';
+        scrollContainer.style.borderRadius = '8px';
+        scrollContainer.style.padding = '10px';
+        scrollContainer.style.background = '#f9f9f9';
+        scrollContainer.setAttribute('aria-label', 'Contenedor con barra de desplazamiento');
+
+        const scrollContent = document.createElement('div');
+        scrollContent.style.height = '350px'; 
+        scrollContent.innerHTML = '<p>Use la rueda del ratón o arrastre la barra lateral para bajar.</p><p>Siga bajando...</p><p>Siga bajando...</p><p>Casi llega...</p><p style="height: 50px;"></p>';
+        
+        const scrollTarget = document.createElement('p');
+        scrollTarget.textContent = 'CONFIRMACIÓN VISIBLE';
+        scrollTarget.style.color = 'var(--success)';
+        scrollTarget.style.fontWeight = 'bold';
+        scrollTarget.style.textAlign = 'center';
+        
+        scrollContent.appendChild(scrollTarget);
+        scrollContainer.appendChild(scrollContent);
+        area.appendChild(scrollContainer);
+
+        scrollContainer.addEventListener('scroll', function() {
+            const isScrolled = this.scrollTop + this.clientHeight >= this.scrollHeight - 20;
+
+            if (isScrolled) {
+                this.onscroll = null; 
+                markCompleted();
+                showMessage('¡Desplazamiento exitoso! ✅', 'ok');
+                autoAdvance();
+            }
+        });
+    }
+    
+    // LÓGICA PARA EL NUEVO EJERCICIO DE CLICK DERECHO (m6)
+    else if(s.rightClick){
+        const copyText = s.copyText || "TEXTO DE PRUEBA";
+        let copiedValue = null;
+        let showPasteMenu = false;
+
+        const container = document.createElement('div');
+        container.style.display = 'flex';
+        container.style.flexDirection = 'column';
+        container.style.gap = '15px';
+        area.appendChild(container);
+        
+        // 1. CAJA AZUL (COPIAR)
+        const copyBox = document.createElement('div');
+        copyBox.textContent = `Palabra a copiar: "${copyText}"`;
+        copyBox.style.padding = '15px';
+        copyBox.style.background = '#e6f7ff';
+        copyBox.style.border = '2px solid #5aa5d2';
+        copyBox.style.borderRadius = '8px';
+        copyBox.style.cursor = 'context-menu'; 
+        copyBox.style.userSelect = 'none'; 
+        container.appendChild(copyBox);
+
+        // 2. CAJA AMARILLA (PEGAR)
+        const pasteBox = document.createElement('div');
+        pasteBox.textContent = 'Pegue la palabra aquí (Caja destino)';
+        pasteBox.style.padding = '15px';
+        pasteBox.style.background = '#fff8e1';
+        pasteBox.style.border = '2px solid #ffcc33';
+        pasteBox.style.minHeight = '50px';
+        pasteBox.style.borderRadius = '8px';
+        pasteBox.style.cursor = 'context-menu';
+        pasteBox.style.userSelect = 'none';
+        container.appendChild(pasteBox);
+        
+        // 3. MENÚ CONTEXTUAL SIMULADO
+        const contextMenu = document.createElement('div');
+        contextMenu.style.position = 'absolute';
+        contextMenu.style.display = 'none';
+        contextMenu.style.zIndex = '100';
+        contextMenu.style.background = '#fff';
+        contextMenu.style.border = '1px solid #ccc';
+        contextMenu.style.boxShadow = '2px 2px 5px rgba(0,0,0,0.2)';
+        contextMenu.style.borderRadius = '4px';
+        contextMenu.style.fontSize = '0.9rem';
+        exerciseContent.appendChild(contextMenu); // Se ancla a exerciseContent
+
+        // Opciones del Menú
+        const copyOption = document.createElement('div');
+        copyOption.textContent = 'Copiar';
+        copyOption.style.padding = '8px 15px';
+        copyOption.style.cursor = 'pointer';
+
+        const pasteOption = document.createElement('div');
+        pasteOption.textContent = 'Pegar';
+        pasteOption.style.padding = '8px 15px';
+        pasteOption.style.cursor = 'pointer';
+
+        contextMenu.appendChild(copyOption);
+        contextMenu.appendChild(pasteOption);
+        
+        // --- LÓGICA DE EVENTOS ---
+        
+        // Muestra el menú al hacer click derecho (contextmenu)
+        function handleRightClick(e, isPasteTarget) {
+            e.preventDefault(); // Previene el menú nativo del navegador
+            e.stopPropagation(); // Evita que el click derecho se propague y oculte inmediatamente el menú
+            
+            showPasteMenu = isPasteTarget;
+            
+            // Posiciona el menú respecto al contenedor padre (exerciseContent)
+            const rect = exerciseContent.getBoundingClientRect();
+            contextMenu.style.left = `${e.clientX - rect.left}px`;
+            contextMenu.style.top = `${e.clientY - rect.top}px`;
+            contextMenu.style.display = 'block';
+
+            // Activa/Desactiva la opción Pegar según el estado
+            pasteOption.style.opacity = copiedValue ? '1' : '0.5';
+            pasteOption.style.pointerEvents = copiedValue ? 'auto' : 'none';
+            
+            if (state.narratorOn) {
+                speakText(`Menú contextual abierto. Opciones: Copiar, ${copiedValue ? 'Pegar activo' : 'Pegar inactivo'}.`);
+            }
+        }
+        
+        // Oculta el menú al hacer click izquierdo en cualquier lugar fuera del menú
+        document.addEventListener('click', () => {
+            contextMenu.style.display = 'none';
+        });
+
+        // Eventos en las cajas: usan click derecho
+        copyBox.addEventListener('contextmenu', (e) => handleRightClick(e, false));
+        pasteBox.addEventListener('contextmenu', (e) => handleRightClick(e, true));
+        
+        // Acciones del Menú Contextual
+        
+        // 1. Acción COPIAR
+        copyOption.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que el click oculte inmediatamente el menú
+            if (!showPasteMenu) { 
+                copiedValue = copyText;
+                showMessage(`Palabra "${copyText}" copiada. Ahora haga click derecho en la caja amarilla para pegar.`, 'ok');
+            } else {
+                 showMessage('Error: Solo se puede copiar desde la caja azul.', 'err');
+            }
+            contextMenu.style.display = 'none';
+        });
+
+        // 2. Acción PEGAR
+        pasteOption.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que el click oculte inmediatamente el menú
+            if (copiedValue && showPasteMenu) { 
+                pasteBox.innerHTML = `Pegado: <strong>${copiedValue}</strong>`;
+                markCompleted(); 
+                showMessage('¡Excelente! Copiar y Pegar con el mouse realizado. ✅', 'ok');
+                autoAdvance();
+            } else if (!copiedValue) {
+                showMessage('Debe copiar la palabra primero (Click derecho en la caja azul). ❌', 'err');
+            }
+            contextMenu.style.display = 'none';
+        });
+    }
+
+    exerciseContent.appendChild(area);
+  }
+
+  function handleMouseClick(isCorrect) {
+      if(isCorrect){ 
+          markCompleted(); 
+          showMessage('¡Correcto! ✅'); 
+          autoAdvance(); 
+      } else { 
+          showMessage('Intente de nuevo. ❌','err'); 
+      }
+  }
+
+  function markCompleted(){ 
+    const slides=getSlides(); 
+    if(!state.completed[state.index]) {
+        state.completed[state.index]=true; 
+    }
+    updateProgress(); 
+  }
+
+  function autoAdvance(){ 
+    const slides=getSlides(); 
+    if(state.index<slides.length-1){ 
+      setTimeout(()=>{ 
+        state.index++; 
+        renderCurrent(); 
+      },1500); 
+    } else { 
+      setTimeout(()=>{ 
+        showMessage('¡Has completado todos los ejercicios! 🎉','ok'); 
+        showFooter(); 
+      },1500); 
+    } 
+  }
+
+  function showFooter(){ backHome.classList.remove('hidden'); restart.classList.remove('hidden'); }
+  
+  function goHome(){ 
+    state.group=null; state.index=0; state.completed=[]; state.combo=false; 
+    startOptions.style.display='flex'; 
+    exerciseContent.innerHTML='<p>Bienvenido. Elija una opción para comenzar. Use los botones grandes.</p>'; 
+    exerciseMessage.innerHTML=''; 
+    exerciseMessage.className='message hidden-msg'; 
+    progressLabel.textContent=''; 
+    backHome.classList.add('hidden'); restart.classList.add('hidden'); 
+    cancelSpeech(); 
+  }
+  
+  function restartGroup(){ 
+    state.index=0; 
+    state.completed=[]; 
+    if(state.combo) combineExercises(); 
+    renderCurrent(); 
+    updateProgress(); 
+    backHome.classList.add('hidden'); restart.classList.add('hidden'); 
+  }
+
+  function updateProgress(){ 
+    const slides=getSlides(); 
+    if(!slides || slides.length===0) return; 
+    const done=state.completed.filter(Boolean).length; 
+    progressLabel.textContent=`Progreso: ${done}/${slides.length}`; 
+  }
+
+  function init() {
+    updateProgress();
+    showMessage('¡Elija una opción para comenzar!','ok'); 
+  }
+  
+  init();
+
+})();
+</script>
+</body>
+</html>
